@@ -54,7 +54,7 @@
 
 This repo holds the production marketing site for ClipKeep — a plain static site (a single `index.html` plus `assets/`, HTML/CSS/JS, no build step, no framework; fonts self-hosted, zero external requests).
 
-- **Design:** the "Midnight" build — dark, cinematic, glowing teal, floating clip cards, a live auto-typing search demo, count-up stats, and the panel showcase with its four-theme switcher. Chosen by Femi on **Dec 9, 2026**; the runner-up "Lagoon" (light, editorial) variant is parked for a possible switch in ~6–7 months (~Jun–Jul 2027).
+- **Design:** one dual-theme site that follows the visitor's system theme (`prefers-color-scheme`) — **Midnight** (dark, cinematic, glowing teal) in dark mode and **Lagoon** (light, editorial, off-white with mustard highlights) in light mode, decided by Femi on **Dec 9, 2026**. Both halves share the same sections and copy: floating clip cards, a live auto-typing search demo, count-up stats, and the panel showcase with its four-theme switcher. The header lockup swaps with the theme too — the standard two-tone lockup on light, the reversed all-white-word lockup on dark.
 - **Hosting:** Vercel, connected to this GitHub repo — pushes to `main` deploy to production automatically. Domain `clipkeep.starterdev.com`; DNS for `starterdev.com` is managed on Cloudflare, with the `clipkeep` record pointing at Vercel.
 - **Redeploy:** push to `main` — that's it. To preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 - **Brand:** the Layered K lockup; on dark backgrounds the reversed lockup (all-white wordmark) is the correct form, and is what the site header uses.

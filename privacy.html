@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <title>ClipKeep — Privacy Policy</title>
 <meta name="description" content="The ClipKeep privacy policy — what information ClipKeep handles, in plain language.">
 <link rel="icon" type="image/svg+xml" href="assets/plain-k.svg">
@@ -110,6 +110,34 @@ footer{border-top:1px solid var(--line2);margin-top:110px;padding:44px 0 40px}
   .foot-links{margin-left:0}
 }
 
+/* ---------- light theme: Lagoon (follows system) ---------- */
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#F7FAF8;
+    --bg2:#EFF5F1;
+    --panel:#FFFFFF;
+    --panel2:#EFF5F1;
+    --line:#C6DAD2;
+    --line2:#DCE6E0;
+    --ink:#17201D;
+    --muted:#46554F;
+    --dim:#75857E;
+    --teal-bright:#2A5F55;
+    --mustard:#E9A13B;
+  }
+  ::selection{background:#FBEED3}
+  .aurora{background:
+    radial-gradient(900px circle at 85% -5%,rgba(127,179,167,.28),transparent 65%),
+    radial-gradient(720px circle at -5% 30%,rgba(233,161,59,.16),transparent 65%),
+    var(--bg)}
+  .aurora i{display:none}
+  .grain{background-image:radial-gradient(rgba(23,32,29,.05) 1px,transparent 1px)}
+  nav{background:rgba(247,250,248,.82)}
+  .nav-links a:hover{background:#EAF3F0;color:#2A5F55}
+  .btn{box-shadow:0 10px 24px -10px rgba(56,122,111,.65)}
+  .btn:hover{box-shadow:0 16px 30px -12px rgba(56,122,111,.7)}
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -123,7 +151,7 @@ footer{border-top:1px solid var(--line2);margin-top:110px;padding:44px 0 40px}
 
 <nav>
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="ClipKeep home"><img src="assets/layered-k-lockup-reversed-580.png" alt="ClipKeep" width="290" height="79"></a>
+    <a class="brand" href="/" aria-label="ClipKeep home"><picture><source media="(prefers-color-scheme: light)" srcset="assets/layered-k-lockup-580.png"><img src="assets/layered-k-lockup-reversed-580.png" alt="ClipKeep" width="290" height="79"></picture></a>
     <div class="nav-links">
       <a href="/#demo">Search</a>
       <a href="/#features">Features</a>
