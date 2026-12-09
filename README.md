@@ -1,44 +1,69 @@
-# ClipKeep Website
+<div align="center">
 
-The production marketing site for **ClipKeep** — "Everything you copy, kept." —
-live at [clipkeep.starterdev.com](https://clipkeep.starterdev.com).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/layered-k-lockup-reversed-580.png">
+  <img alt="ClipKeep" src="https://raw.githubusercontent.com/femisowems/clipkeep/main/docs/layered-k-lockup-580.png" width="420">
+</picture>
 
-## What this is
+# Everything you copy, kept.
 
-A plain static site: a single `index.html` (HTML/CSS/JS, no build step, no
-framework) plus an `assets/` folder. Fonts (Sora, JetBrains Mono) are
-self-hosted under `assets/fonts/`; there are no external requests.
+**ClipKeep is a native macOS clipboard manager with an Android & iOS companion — searchable history, OCR, boards, snippets, and cloud sync. Nothing you copy is ever lost again.**
 
-## Design
+[![Version](https://img.shields.io/badge/version-v2.25.1-387A6F)](https://github.com/femisowems/clipkeep/releases/latest)
+[![macOS](https://img.shields.io/badge/macOS-native-387A6F)](https://github.com/femisowems/clipkeep)
+[![Android](https://img.shields.io/badge/Android-companion-387A6F)](https://github.com/femisowems/clipkeep-mobile)
+[![iOS](https://img.shields.io/badge/iOS-companion-387A6F)](https://github.com/femisowems/clipkeep-mobile)
+[![Live Site](https://img.shields.io/badge/live-clipkeep.starterdev.com-387A6F)](https://clipkeep.starterdev.com)
 
-This is the production build of the **"Midnight"** website mockup
-(dark, cinematic — near-black background, glowing teal accents, floating clip
-cards, a live auto-typing search demo, count-up stats, and the ClipKeep panel
-showcase with its four-theme switcher: Warm Tint / Midnight / Ember / Lagoon).
+[**🌐 Visit the live site**](https://clipkeep.starterdev.com) · [**⬇️ Download for Mac**](https://github.com/femisowems/clipkeep/releases/latest)
 
-- Midnight was chosen by Femi on **Dec 9, 2026** from two mockups built that day.
-- The runner-up **"Lagoon"** variant (light, editorial) is parked — a switch to
-  Lagoon is possible in ~6–7 months (~Jun–Jul 2027). Its mockup lives in the
-  Muse Space `clipkeep-website-mockup-a-lagoon`; Midnight's mockup is
-  `clipkeep-website-mockup-b-midnight`.
+<img alt="ClipKeep in 10 seconds" src="https://raw.githubusercontent.com/femisowems/clipkeep/main/clipkeep-what-is.gif" width="720">
 
-Brand assets (Layered K lockup, plain-K favicon) come from
-`~/workspace/clipkeep-logo-assets/`; on dark backgrounds the **reversed**
-lockup (all-white wordmark) is the correct form and is what the header uses.
+*ClipKeep in 10 seconds*
 
-## Hosting & deployment
+</div>
 
-- **Host:** Vercel, connected to this GitHub repo — pushes to `main` deploy
-  automatically (same pattern as the ClipKeep Backend Console site).
-- **Domain:** `clipkeep.starterdev.com`. The `starterdev.com` DNS zone is
-  managed on **Cloudflare**; the `clipkeep` record points at Vercel.
-- To preview locally: `python3 -m http.server` in this folder, then open
-  http://localhost:8000.
+---
 
-## Links the page points to
+## ✨ Highlights
 
-- Download for Mac → https://github.com/femisowems/clipkeep/releases/latest (v2.25.1)
-- GitHub → https://github.com/femisowems/clipkeep
-- Privacy → https://clipkeep.starterdev.com/privacy (on-site page, `privacy.html`; the old GitHub Pages URL redirects here)
+| | |
+|---|---|
+| 🔍 **Searchable history** | Every text, link, image, colour, and file you copy — kept, searchable, and one keystroke away. |
+| 🖼️ **OCR built in** | Text inside images is recognised automatically, so a screenshot becomes searchable, copyable text. |
+| 📌 **Boards** | Pinboards for the clips you keep coming back to — organise once, paste forever. |
+| 🧩 **Snippets** | Reusable templates with `{placeholders}` and fill-ins — type the template, fill the blanks, paste the finished text. |
+| 🔒 **Secret detection** | Passwords and sensitive clips are detected and auto-expire, so they never linger in your history. |
+| 📚 **Paste Stack** | Queue up several clips and paste them through in order — made for form-filling and repetitive work. |
+| ⌨️ **⌘⇧V quick paste** | The panel lives at your fingertips: summon it, pick a clip, and you're back where you were. |
+| 🎨 **Four themes** | Warm Tint, Midnight, Ember, and Lagoon — the panel looks at home on any desktop. |
+| ☁️ **Cloud sync** | Mac, Android & iOS stay in step — copy on one device, paste on another. |
+| ✅ **Verified updates** | The self-updater checks a SHA-256 checksum on every download before it installs. |
 
-Built by Femi Sowemimo · StarterDev
+## 🔗 Links
+
+- **Live site** — [clipkeep.starterdev.com](https://clipkeep.starterdev.com)
+- **Download for Mac** — [latest release (v2.25.1)](https://github.com/femisowems/clipkeep/releases/latest)
+- **Mac app** — [femisowems/clipkeep](https://github.com/femisowems/clipkeep)
+- **Mobile (Android & iOS)** — [femisowems/clipkeep-mobile](https://github.com/femisowems/clipkeep-mobile)
+- **Backend console** — [femisowems/clipkeep-backend-console](https://github.com/femisowems/clipkeep-backend-console)
+- **Privacy** — [clipkeep.starterdev.com/privacy](https://clipkeep.starterdev.com/privacy)
+
+---
+
+## About this repo
+
+This repo holds the production marketing site for ClipKeep — a plain static site (a single `index.html` plus `assets/`, HTML/CSS/JS, no build step, no framework; fonts self-hosted, zero external requests).
+
+- **Design:** the "Midnight" build — dark, cinematic, glowing teal, floating clip cards, a live auto-typing search demo, count-up stats, and the panel showcase with its four-theme switcher. Chosen by Femi on **Dec 9, 2026**; the runner-up "Lagoon" (light, editorial) variant is parked for a possible switch in ~6–7 months (~Jun–Jul 2027).
+- **Hosting:** Vercel, connected to this GitHub repo — pushes to `main` deploy to production automatically. Domain `clipkeep.starterdev.com`; DNS for `starterdev.com` is managed on Cloudflare, with the `clipkeep` record pointing at Vercel.
+- **Redeploy:** push to `main` — that's it. To preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
+- **Brand:** the Layered K lockup; on dark backgrounds the reversed lockup (all-white wordmark) is the correct form, and is what the site header uses.
+
+<div align="center">
+
+Built by **Femi Sowemimo · StarterDev**
+
+*Everything you copy, kept.*
+
+</div>
