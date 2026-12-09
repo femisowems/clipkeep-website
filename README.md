@@ -39,6 +39,6 @@ lockup (all-white wordmark) is the correct form and is what the header uses.
 
 - Download for Mac → https://github.com/femisowems/clipkeep/releases/latest (v2.25.1)
 - GitHub → https://github.com/femisowems/clipkeep
-- Privacy → https://femisowems.github.io/clipkeep/privacy.html
+- Privacy → https://clipkeep.starterdev.com/privacy (on-site page, `privacy.html`; the old GitHub Pages URL redirects here)
 
 Built by Femi Sowemimo · StarterDev
