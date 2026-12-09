@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>ClipKeep — Everything you copy, kept.</title>
+<meta name="description" content="ClipKeep is a native macOS clipboard manager with an Android & iOS companion — searchable history, OCR, boards, snippets, and cloud sync.">
+<link rel="icon" type="image/svg+xml" href="assets/plain-k.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/plain-k-favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/plain-k-favicon-16.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --bg:#0E1513;
+  --bg2:#17201D;
+  --panel:#131C19;
+  --panel2:#1A2622;
+  --line:rgba(125,211,200,.16);
+  --line2:rgba(255,255,255,.08);
+  --ink:#F2F7F5;
+  --muted:#A7B8B2;
+  --dim:#71857E;
+  --teal:#387A6F;
+  --teal-bright:#7DD3C8;
+  --teal-deep:#1E4A43;
+  --mustard:#D9A441;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Sora',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+::selection{background:rgba(125,211,200,.35)}
+a{color:inherit;text-decoration:none}
+.mono,kbd,.tag,.meta,.chip,.count{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:110px 0}
+h2{font-size:clamp(34px,5.4vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+h2 .teal, .final h2 .teal{color:var(--teal-bright)}
+.sec-sub{color:var(--muted);font-size:18px;max-width:56ch;margin-top:18px}
+.sec-head{margin-bottom:54px}
+
+/* ---------- background layers ---------- */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(60vw 40vw at 80% -10%,#1c2f2a 0%,transparent 60%),
+  radial-gradient(50vw 36vw at -10% 30%,#14211d 0%,transparent 60%),
+  var(--bg)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;display:block}
+.aurora .a1{width:62vw;height:62vw;left:-12vw;top:-20vw;background:rgba(56,122,111,.85);animation:drift1 22s ease-in-out infinite alternate}
+.aurora .a2{width:52vw;height:52vw;right:-14vw;top:6vh;background:rgba(125,211,200,.5);animation:drift2 27s ease-in-out infinite alternate}
+.aurora .a3{width:44vw;height:44vw;left:26vw;bottom:-24vw;background:rgba(217,164,65,.22);animation:drift3 31s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(14vw,10vh) scale(1.18) rotate(24deg)}}
+@keyframes drift2{to{transform:translate(-12vw,14vh) scale(1.12) rotate(-18deg)}}
+@keyframes drift3{to{transform:translate(-10vw,-12vh) scale(1.22) rotate(16deg)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:3px 3px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(14,21,19,.72);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;flex:none}
+.brand img{height:40px;width:auto;display:block}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-links a{padding:9px 15px;border-radius:999px;color:var(--muted);font-size:15px;font-weight:500;transition:background .25s,color .25s}
+.nav-links a:hover{background:rgba(125,211,200,.1);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;
+  font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:16px;color:#fff;
+  background:linear-gradient(135deg,#4a9a8b,#387A6F 55%,#2c665c);
+  padding:14px 26px;border-radius:999px;min-height:48px;
+  box-shadow:0 10px 30px rgba(56,122,111,.35),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(56,122,111,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.small{padding:10px 20px;font-size:14.5px;min-height:42px;margin-left:8px}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);
+  box-shadow:none}
+.btn.ghost:hover{background:rgba(125,211,200,.09)}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 30px;text-align:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(125,211,200,.06);
+  font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal-bright)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--teal-bright);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(125,211,200,.5)}50%{box-shadow:0 0 0 7px rgba(125,211,200,0)}}
+.hero h1{font-size:clamp(52px,9.2vw,116px);font-weight:800;line-height:.98;letter-spacing:-.035em;
+  max-width:12ch;margin:30px auto 0}
+.hero h1 .glow{background:linear-gradient(100deg,#7DD3C8,#4a9a8b,#7DD3C8);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s ease-in-out infinite;
+  filter:drop-shadow(0 0 22px rgba(125,211,200,.45))}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero .sub{color:var(--muted);font-size:clamp(17px,2.2vw,20px);max-width:62ch;margin:28px auto 0}
+.hero .sub strong{color:var(--ink);font-weight:600}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.hero .note{margin-top:22px;color:var(--dim);font-size:14.5px}
+kbd{background:var(--panel2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;
+  padding:1px 7px;font-size:.92em;color:var(--teal-bright)}
+
+/* floating stage */
+.stage{position:relative;height:430px;perspective:1200px;margin-top:26px}
+.float-wrap{position:absolute;animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.clip{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:16px;padding:16px 18px;text-align:left;
+  box-shadow:0 24px 50px rgba(0,0,0,.45);
+  transform:rotate(var(--rot,0deg));transform-style:preserve-3d;
+  transition:transform .35s cubic-bezier(.2,.8,.25,1)}
+.clip .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-bright);font-weight:700}
+.clip .body{margin-top:8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.clip .meta{margin-top:10px;font-size:12px;color:var(--dim)}
+.clip .ph{color:var(--mustard);font-weight:600}
+.swatches{display:flex;gap:8px;margin-top:10px}
+.swatches i{width:38px;height:38px;border-radius:9px;display:block;border:1px solid rgba(255,255,255,.14)}
+.thumb{height:64px;border-radius:10px;margin-top:10px;
+  background:linear-gradient(120deg,#1E4A43,#387A6F 45%,#7DD3C8 80%,#D9A441 130%)}
+.f1{left:2%;top:8%;width:265px;--rot:-3deg;animation-delay:-.6s}
+.f2{left:27%;top:44%;width:250px;animation-delay:-2.2s}
+.f3{right:26%;top:2%;width:235px;--rot:1.5deg;animation-delay:-1.4s}
+.f4{right:1%;top:30%;width:270px;--rot:2.5deg;animation-delay:-3.1s}
+.f5{left:44%;top:66%;width:240px;animation-delay:-4s}
+
+/* ---------- reveal ---------- */
+.reveal{transform:translateY(34px) scale(.99);transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+.reveal.in{transform:none}
+
+/* ---------- demo ---------- */
+.demo-box{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.searchbar{display:flex;align-items:center;gap:12px;background:var(--bg2);
+  border:1px solid var(--line2);border-radius:14px;padding:6px 8px 6px 16px;transition:border-color .25s,box-shadow .25s}
+.searchbar:focus-within{border-color:var(--teal-bright);box-shadow:0 0 0 4px rgba(125,211,200,.18)}
+.searchbar svg{flex:none}
+.searchbar input{flex:1;background:none;border:none;outline:none;color:var(--ink);
+  font-family:'Sora',system-ui,sans-serif;font-size:16.5px;min-height:40px}
+.searchbar input::placeholder{color:var(--dim)}
+.count{flex:none;font-size:12.5px;color:var(--teal-bright);background:rgba(125,211,200,.1);
+  border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.demo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.dcard{background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:15px 16px;min-height:118px}
+.dcard .tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-bright);font-weight:700}
+.dcard .body{margin-top:7px;font-size:14.5px;line-height:1.45}
+.dcard .ph{color:var(--mustard);font-weight:600}
+.dcard.hide{display:none}
+.dcard.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{transform:translateY(12px) scale(.96)}to{transform:none}}
+.dcard mark{background:rgba(125,211,200,.28);color:inherit;border-radius:3px;padding:0 1px}
+.empty{display:none;margin-top:20px;text-align:center;color:var(--muted);padding:26px 10px;font-size:15px}
+.empty.show{display:block}
+.hint{margin-top:16px;text-align:center;color:var(--dim);font-size:13.5px;font-family:'JetBrains Mono',monospace}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.stat{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius);padding:24px}
+.stat .num{font-size:44px;font-weight:800;letter-spacing:-.03em;color:var(--teal-bright);line-height:1}
+.stat .lbl{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.stat .lbl kbd{font-size:12.5px}
+
+/* ---------- features ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line2);
+  border-radius:var(--radius);padding:28px;transition:transform .3s,border-color .3s}
+.feat:hover{transform:translateY(-3px);border-color:var(--line)}
+.feat::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none;
+  background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),rgba(125,211,200,.14),transparent 65%)}
+.feat:hover::before{opacity:1}
+.feat.span2{grid-column:span 2}
+.icon-tile{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
+  background:linear-gradient(140deg,#4a9a8b,#387A6F);box-shadow:0 8px 20px rgba(56,122,111,.35)}
+.feat h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.feat p{color:var(--muted);font-size:15px;margin-top:9px;line-height:1.6}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line2);background:rgba(255,255,255,.03);
+  padding:5px 11px;border-radius:999px}
+.chip b{color:var(--teal-bright);font-weight:700}
+
+/* ---------- panel showcase ---------- */
+.desktop{border:1px solid var(--line2);border-radius:26px;overflow:hidden;
+  background:linear-gradient(170deg,#1a2420,#101613);box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.menubar{display:flex;align-items:center;gap:20px;padding:11px 18px;font-size:13.5px;color:var(--muted);
+  background:rgba(255,255,255,.04);border-bottom:1px solid var(--line2)}
+.menubar .app{color:var(--ink);font-weight:700}
+.menubar .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.kbadge{width:22px;height:22px;border-radius:6px;background:var(--teal);color:#fff;display:grid;place-items:center;
+  font-weight:800;font-size:13px;font-family:'Sora',sans-serif}
+.desk-body{padding:52px 30px 44px;text-align:center;color:var(--dim);font-size:16px;max-width:52ch;margin:0 auto}
+.ckpanel{--p-bg:rgba(18,27,24,.92);--p-card:#1E2C28;--p-ink:#EDF5F2;--p-muted:#93A8A1;--p-accent:#7DD3C8;
+  background:var(--p-bg);color:var(--p-ink);padding:20px 20px 22px;transition:background .5s}
+.ckpanel[data-theme="lagoon"]{--p-bg:rgba(238,246,243,.94);--p-card:#FFFFFF;--p-ink:#17201D;--p-muted:#5D716A;--p-accent:#387A6F}
+.ckpanel[data-theme="warm"]{--p-bg:rgba(246,238,226,.94);--p-card:#FFFBF2;--p-ink:#2B2118;--p-muted:#857259;--p-accent:#B4823C}
+.ckpanel[data-theme="ember"]{--p-bg:rgba(32,20,17,.94);--p-card:#2E1F1A;--p-ink:#F7EDE7;--p-muted:#B79A8D;--p-accent:#F0A56E}
+.panel-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fake-search{flex:1;min-width:180px;background:var(--p-card);border-radius:10px;padding:10px 14px;
+  color:var(--p-muted);font-size:14px;transition:background .5s}
+.tabs{display:flex;gap:4px}
+.tabs span{padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--p-muted)}
+.tabs span.on{background:var(--p-accent);color:#0E1513}
+.panel-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.pcard{background:var(--p-card);border-radius:13px;padding:14px 15px;min-height:118px;
+  transition:transform .3s,background .5s;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.pcard:hover{transform:translateY(-5px)}
+.pcard .tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--p-accent);font-weight:700}
+.pcard .body{margin-top:7px;font-size:13.5px;line-height:1.45}
+.pcard .meta{margin-top:9px;font-size:11.5px;color:var(--p-muted)}
+.pcard .ph{color:var(--p-accent);font-weight:600}
+.swatchbar{height:34px;border-radius:8px;margin-top:9px;
+  background:linear-gradient(90deg,#387A6F,#7DD3C8,#D9A441)}
+.themes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.theme-btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;min-height:44px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line2);color:var(--muted);cursor:pointer;
+  font-family:'Sora',system-ui,sans-serif;font-size:14.5px;font-weight:600;transition:border-color .25s,color .25s,box-shadow .25s}
+.theme-btn .tdot{width:16px;height:16px;border-radius:50%;flex:none}
+.theme-btn:hover{color:var(--ink);border-color:var(--line)}
+.theme-btn.on{color:var(--ink);border-color:transparent;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--teal-bright)}
+.themes .caption{color:var(--dim);font-size:14px;margin-left:6px}
+
+/* ---------- final CTA + footer ---------- */
+.final{border-radius:30px;text-align:center;padding:76px 30px;position:relative;overflow:hidden;
+  background:radial-gradient(560px 300px at 50% -60px,rgba(125,211,200,.22),transparent 70%),var(--panel);
+  border:1px solid var(--line)}
+.final h2{font-size:clamp(36px,5.6vw,58px)}
+.final p{color:var(--muted);font-size:17.5px;max-width:52ch;margin:20px auto 34px}
+footer{border-top:1px solid var(--line2);margin-top:110px;padding:44px 0 40px}
+.foot-in{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px}
+.foot-brand img{width:32px;height:32px;display:block}
+.foot-slogan{color:var(--dim);font-size:14.5px}
+.foot-links{display:flex;gap:22px;margin-left:auto}
+.foot-links a{color:var(--muted);font-size:14.5px;font-weight:500}
+.foot-links a:hover{color:var(--teal-bright)}
+.foot-base{margin-top:26px;color:var(--dim);font-size:13.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .nav-links{display:none}
+  nav .btn.small{margin-left:auto}
+  .stage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;perspective:none}
+  .float-wrap{position:static;animation:none}
+  .float-wrap .clip{width:auto;height:100%}
+  .f5{grid-column:span 2}
+  .demo-grid,.bento,.stats{grid-template-columns:1fr 1fr}
+  .feat.span2{grid-column:span 2}
+  .panel-cards{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding-top:56px}
+  section{padding:72px 0}
+  .stage,.demo-grid,.bento,.stats{grid-template-columns:1fr}
+  .feat.span2{grid-column:span 1}
+  .f5{grid-column:span 1}
+  .panel-cards{grid-template-columns:1fr 1fr}
+  .menubar .mi{display:none}
+  .foot-links{margin-left:0}
+  .demo-box{padding:18px}
+  .final{padding:54px 22px}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#" aria-label="ClipKeep home"><img src="assets/layered-k-lockup-reversed-580.png" alt="ClipKeep" width="290" height="79"></a>
+    <div class="nav-links">
+      <a href="#demo">Search</a>
+      <a href="#features">Features</a>
+      <a href="#panel">The panel</a>
+      <a href="#themes">Themes</a>
+    </div>
+    <a class="btn small" href="https://github.com/femisowems/clipkeep/releases/latest">Download for Mac</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span>v2.25.1 · macOS, with Android &amp; iOS companion</span>
+    <h1>Everything you copy, <span class="glow">kept.</span></h1>
+    <p class="sub"><strong>ClipKeep is a native macOS clipboard manager with an Android &amp; iOS companion</strong> — searchable history, OCR, boards, snippets, and cloud sync.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="https://github.com/femisowems/clipkeep/releases/latest">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        Download for Mac</a>
+      <a class="btn ghost" href="https://github.com/femisowems/clipkeep">View on GitHub</a>
+    </div>
+    <p class="note">Press <kbd>⌘⇧V</kbd> anywhere to paste from your history · updates are checksum-verified before they install</p>
+
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="float-wrap f1"><article class="clip" data-depth="26" style="--rot:-3deg">
+        <div class="tag">Text</div>
+        <div class="body">“The meeting moved to Thursday — bring the updated forecast.”</div>
+        <div class="meta">copied from Mail</div>
+      </article></div>
+      <div class="float-wrap f2"><article class="clip" data-depth="14">
+        <div class="tag">Colour</div>
+        <div class="swatches"><i style="background:#387A6F"></i><i style="background:#7DD3C8"></i><i style="background:#D9A441"></i></div>
+        <div class="meta">#387A6F · #7DD3C8</div>
+      </article></div>
+      <div class="float-wrap f3"><article class="clip" data-depth="34" style="--rot:1.5deg">
+        <div class="tag">Image · OCR</div>
+        <div class="thumb"></div>
+        <div class="meta">text recognised &amp; searchable</div>
+      </article></div>
+      <div class="float-wrap f4"><article class="clip" data-depth="20" style="--rot:2.5deg">
+        <div class="tag">Snippet</div>
+        <div class="body">Hi <span class="ph">{name}</span>, your invoice <span class="ph">{number}</span> is ready.</div>
+        <div class="meta">fill-ins asked at paste time</div>
+      </article></div>
+      <div class="float-wrap f5"><article class="clip" data-depth="10">
+        <div class="tag">Link</div>
+        <div class="body mono">github.com/femisowems/clipkeep</div>
+        <div class="meta">pinned to “Work” board</div>
+      </article></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Find it before you <span class="teal">finish typing.</span></h2>
+      <p class="sec-sub">Every clip — text, links, images, colours, files — is searchable the moment it lands. Watch the demo, or click in and search it yourself.</p>
+    </div>
+
+    <div class="demo-box reveal">
+      <div class="searchbar">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7DD3C8" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="text" placeholder="Search your clips…" aria-label="Search demo clips" autocomplete="off">
+        <span class="count" id="count">8 clips</span>
+      </div>
+      <div class="demo-grid" id="grid"></div>
+      <p class="empty" id="empty">No clips match — in ClipKeep, OCR text inside images is searched too.</p>
+      <p class="hint">Live demo — it types on its own until you take over.</p>
+    </div>
+
+    <div class="stats reveal" id="stats">
+      <div class="stat"><div class="num" data-count="5">0</div><div class="lbl">clip types kept — text, links, images, colours, files</div></div>
+      <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">platforms in sync — Mac, Android &amp; iOS</div></div>
+      <div class="stat"><div class="num" data-count="4">0</div><div class="lbl">themes — Warm Tint, Midnight, Ember, Lagoon</div></div>
+      <div class="stat"><div class="num" data-count="1">0</div><div class="lbl">shortcut for everything — <kbd>⌘⇧V</kbd></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Small app. <span class="teal">Serious memory.</span></h2>
+      <p class="sec-sub">Built natively for macOS, with the details a clipboard deserves — and a companion in your pocket.</p>
+    </div>
+
+    <div class="bento">
+      <article class="feat span2 reveal">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></div>
+        <h3>Searchable clipboard history</h3>
+        <p>Everything you copy stays findable — text, links, images, colours and files, filtered as you type. The thing you copied last Tuesday is two keystrokes away, not gone forever.</p>
+        <div class="chips"><span class="chip">text</span><span class="chip">links</span><span class="chip">images</span><span class="chip">colours</span><span class="chip">files</span></div>
+      </article>
+
+      <article class="feat reveal d1">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 3 3 3.5-3.5L20 17"/></svg></div>
+        <h3>OCR on images</h3>
+        <p>Screenshots and photos are read automatically, so the words inside an image are as searchable as plain text.</p>
+      </article>
+
+      <article class="feat reveal d2">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></div>
+        <h3>Pinboards &amp; Boards</h3>
+        <p>Pin the clips you reach for daily and group the rest into boards — per project, per client, per mood.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></div>
+        <h3>Snippets with fill-ins</h3>
+        <p>Save reusable text with {placeholders} — ClipKeep asks for the blanks as you paste, and remembers your answers.</p>
+      </article>
+
+      <article class="feat reveal d1">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg></div>
+        <h3>Secret detection</h3>
+        <p>Passwords and tokens are spotted on copy and auto-expire from your history, so sensitive clips don’t linger.</p>
+      </article>
+
+      <article class="feat reveal d2">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></div>
+        <h3>Paste Stack</h3>
+        <p>Queue several clips and paste them one after another, in order — forms and spreadsheets, handled.</p>
+      </article>
+
+      <article class="feat reveal d3">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 0 1 10.8 4 8.5 8.5 0 1 0 20 13.2Z"/></svg></div>
+        <h3>Four themes</h3>
+        <p>Warm Tint, Midnight, Ember and Lagoon — the panel dresses for your desktop, light or dark.</p>
+      </article>
+
+      <article class="feat span2 reveal">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h9.5a4.3 4.3 0 0 0 .9-8.45A6 6 0 0 0 5.7 8.6 4.8 4.8 0 0 0 7 18.5Z"/></svg></div>
+        <h3>Cloud sync, everywhere you copy</h3>
+        <p>One account keeps Mac, Android and iOS showing the same library. Copy on your phone, paste on your Mac — and the self-updater verifies every download’s checksum before it installs.</p>
+        <div class="chips"><span class="chip"><b>Mac</b></span><span class="chip"><b>Android</b></span><span class="chip"><b>iOS</b></span><span class="chip">checksum-verified updates</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="panel">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>One shortcut. <span class="teal">The whole history.</span></h2>
+      <p class="sec-sub">⌘⇧V slides the ClipKeep panel up from the bottom of your screen. Pick a clip, paste, get back to work.</p>
+    </div>
+
+    <div class="desktop reveal">
+      <div class="menubar">
+        <span class="app">Finder</span><span class="mi">File</span><span class="mi">Edit</span><span class="mi">View</span>
+        <span class="right"><span class="kbadge">K</span><span class="mono">⌘⇧V</span></span>
+      </div>
+      <div class="desk-body">Your desktop, undisturbed — until you press ⌘⇧V and everything you’ve copied is right there.</div>
+      <div class="ckpanel" id="ckpanel" data-theme="midnight">
+        <div class="panel-head">
+          <div class="fake-search">Search clips…</div>
+          <div class="tabs"><span class="on">History</span><span>Boards</span><span>Snippets</span></div>
+        </div>
+        <div class="panel-cards">
+          <article class="pcard"><div class="tag">Text</div><div class="body">Q3 forecast — final numbers attached for Thursday.</div><div class="meta">Mail</div></article>
+          <article class="pcard"><div class="tag">Colour</div><div class="swatchbar"></div><div class="meta">#387A6F</div></article>
+          <article class="pcard"><div class="tag">Link</div><div class="body mono" style="font-size:12.5px">github.com/femisowems/clipkeep/releases</div><div class="meta">Browser</div></article>
+          <article class="pcard"><div class="tag">Snippet</div><div class="body">Thanks for reaching out — happy to help with <span class="ph">{topic}</span>.</div><div class="meta">1 fill-in</div></article>
+          <article class="pcard"><div class="tag">Image · OCR</div><div class="body">“Boarding pass — Gate 42, seat 14A”</div><div class="meta">Screenshot</div></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="themes reveal" id="themes" role="group" aria-label="Preview a panel theme">
+      <button class="theme-btn" data-set-theme="warm"><span class="tdot" style="background:linear-gradient(135deg,#F6EEE2,#B4823C)"></span>Warm Tint</button>
+      <button class="theme-btn on" data-set-theme="midnight"><span class="tdot" style="background:linear-gradient(135deg,#1E2C28,#7DD3C8)"></span>Midnight</button>
+      <button class="theme-btn" data-set-theme="ember"><span class="tdot" style="background:linear-gradient(135deg,#2E1F1A,#F0A56E)"></span>Ember</button>
+      <button class="theme-btn" data-set-theme="lagoon"><span class="tdot" style="background:linear-gradient(135deg,#FFFFFF,#387A6F)"></span>Lagoon</button>
+      <span class="caption">Tap a theme to dress the panel above.</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="final reveal">
+    <h2>Everything you copy, <span class="teal">kept.</span></h2>
+    <p>Download ClipKeep v2.25.1 for Mac and stop re-copying the same things. Your clipboard finally has a memory.</p>
+    <a class="btn" href="https://github.com/femisowems/clipkeep/releases/latest">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      Download for Mac</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <span class="foot-brand"><img src="assets/layered-k-icon.svg" alt="" width="32" height="32">ClipKeep</span>
+      <span class="foot-slogan">Everything you copy, kept.</span>
+      <div class="foot-links">
+        <a href="https://github.com/femisowems/clipkeep/releases/latest">Download</a>
+        <a href="https://github.com/femisowems/clipkeep">GitHub</a>
+        <a href="https://femisowems.github.io/clipkeep/privacy.html">Privacy</a>
+      </div>
+    </div>
+    <p class="foot-base">Built by Femi Sowemimo · StarterDev</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- demo data ---------- */
+  var CLIPS = [
+    {tag:"Text",       text:"Invoice #1042 — payment due Friday, thanks!",            kw:"mail invoice payment"},
+    {tag:"Link",       text:"github.com/femisowems/clipkeep/releases",               kw:"github link release download"},
+    {tag:"Colour",     text:"#387A6F — ClipKeep teal, brand palette",                kw:"colour color teal hex palette"},
+    {tag:"Image · OCR",text:"“Boarding pass — Gate 42, seat 14A, flight AC175”",      kw:"image ocr boarding flight gate screenshot"},
+    {tag:"Snippet",    text:"Hi {name}, your invoice {number} is ready.",             kw:"snippet invoice fill-in template"},
+    {tag:"Text",       text:"Teal accent for the new landing page hero",              kw:"text teal design landing"},
+    {tag:"File",       text:"forecast-q3-final.pdf",                                  kw:"file pdf forecast document"},
+    {tag:"Link",       text:"StarterDev — starterdev.com/portfolio",                  kw:"link starterdev portfolio website"}
+  ];
+  var grid = document.getElementById("grid");
+  var input = document.getElementById("search");
+  var countEl = document.getElementById("count");
+  var emptyEl = document.getElementById("empty");
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function bodyHTML(clip, q){
+    return clip.text.split(/(\{[^}]+\})/g).map(function(part){
+      if(/^\{[^}]+\}$/.test(part)) return '<span class="ph">' + esc(part) + "</span>";
+      if(!q) return esc(part);
+      var out = "", idx = 0, lower = part.toLowerCase(), lq = q.toLowerCase(), i;
+      while((i = lower.indexOf(lq, idx)) >= 0){
+        out += esc(part.slice(idx, i)) + "<mark>" + esc(part.slice(i, i + q.length)) + "</mark>";
+        idx = i + q.length;
+      }
+      return out + esc(part.slice(idx));
+    }).join("");
+  }
+
+  var cards = CLIPS.map(function(clip){
+    var el = document.createElement("article");
+    el.className = "dcard";
+    el.innerHTML = '<div class="tag"></div><div class="body"></div>';
+    el.querySelector(".tag").textContent = clip.tag;
+    el.querySelector(".body").innerHTML = bodyHTML(clip, "");
+    grid.appendChild(el);
+    return el;
+  });
+
+  function filter(q){
+    q = (q || "").trim();
+    var n = 0;
+    CLIPS.forEach(function(clip, i){
+      var hay = (clip.tag + " " + clip.text + " " + clip.kw).toLowerCase();
+      var show = !q || hay.indexOf(q.toLowerCase()) >= 0;
+      var el = cards[i];
+      if(show){
+        n++;
+        if(el.classList.contains("hide") || q){
+          el.querySelector(".body").innerHTML = bodyHTML(clip, q);
+        }
+        el.classList.remove("hide");
+        el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+      } else {
+        el.classList.add("hide");
+      }
+    });
+    countEl.textContent = n + (n === 1 ? " clip" : " clips");
+    emptyEl.classList.toggle("show", n === 0);
+  }
+
+  /* ---------- auto-typing demo ---------- */
+  var QUERIES = ["invoice", "teal", "boarding", "github", ""];
+  var auto = !reduced, demoVisible = false, timer = null, qi = 0;
+
+  function step(fn, ms){ timer = setTimeout(function(){ timer = null; fn(); }, ms); }
+  function typeQuery(){
+    if(!auto || !demoVisible) return;
+    var target = QUERIES[qi], pos = 0;
+    (function typeChar(){
+      if(!auto || !demoVisible) return;
+      if(pos <= target.length){
+        input.value = target.slice(0, pos);
+        filter(input.value);
+        pos++;
+        step(typeChar, 105);
+      } else {
+        step(erase, target === "" ? 900 : 1700);
+      }
+    })();
+    function erase(){
+      if(!auto || !demoVisible) return;
+      if(input.value.length > 0){
+        input.value = input.value.slice(0, -1);
+        filter(input.value);
+        step(erase, 42);
+      } else {
+        qi = (qi + 1) % QUERIES.length;
+        step(typeQuery, 350);
+      }
+    }
+  }
+  function kickAuto(){ if(auto && demoVisible && !timer) typeQuery(); }
+
+  var demoIO = new IntersectionObserver(function(entries){
+    demoVisible = entries[0].isIntersecting;
+    if(demoVisible) kickAuto();
+    else if(timer){ clearTimeout(timer); timer = null; }
+  }, {threshold: .25});
+  demoIO.observe(document.getElementById("demo"));
+
+  function takeOver(){
+    if(auto){ auto = false; if(timer){ clearTimeout(timer); timer = null; } }
+    filter(input.value);
+  }
+  input.addEventListener("input", takeOver);
+  input.addEventListener("focus", takeOver);
+
+  /* ---------- scroll reveals ---------- */
+  var revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); revealIO.unobserve(e.target); }
+    });
+  }, {threshold: .14});
+  document.querySelectorAll(".reveal").forEach(function(el){ revealIO.observe(el); });
+
+  /* ---------- count-up stats ---------- */
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if(reduced){ el.textContent = target; return; }
+    var t0 = null;
+    function frame(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 1300, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if(p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var statsIO = new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){
+      document.querySelectorAll("#stats .num").forEach(countUp);
+      statsIO.disconnect();
+    }
+  }, {threshold: .5});
+  statsIO.observe(document.getElementById("stats"));
+
+  /* ---------- hero tilt + parallax ---------- */
+  var stage = document.getElementById("stage");
+  if(window.matchMedia("(hover: hover)").matches && !reduced){
+    var clips = stage.querySelectorAll(".clip");
+    stage.addEventListener("mousemove", function(e){
+      var r = stage.getBoundingClientRect();
+      var nx = ((e.clientX - r.left) / r.width - .5) * 2;
+      var ny = ((e.clientY - r.top) / r.height - .5) * 2;
+      clips.forEach(function(c){
+        var d = parseFloat(c.getAttribute("data-depth")) || 0;
+        c.style.transform = "translate(" + (nx * d) + "px," + (ny * d * .7) + "px)" +
+          " rotateY(" + (nx * 10) + "deg) rotateX(" + (-ny * 10) + "deg) rotate(var(--rot,0deg))";
+      });
+    });
+    stage.addEventListener("mouseleave", function(){
+      clips.forEach(function(c){ c.style.transform = ""; });
+    });
+  }
+
+  /* ---------- feature spotlight ---------- */
+  document.querySelectorAll(".feat").forEach(function(card){
+    card.addEventListener("mousemove", function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--x", (e.clientX - r.left) + "px");
+      card.style.setProperty("--y", (e.clientY - r.top) + "px");
+    });
+  });
+
+  /* ---------- panel theme switcher ---------- */
+  var panel = document.getElementById("ckpanel");
+  document.querySelectorAll("[data-set-theme]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      panel.setAttribute("data-theme", btn.getAttribute("data-set-theme"));
+      document.querySelectorAll("[data-set-theme]").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
