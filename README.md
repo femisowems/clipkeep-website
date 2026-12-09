@@ -46,7 +46,6 @@
 - **Download for Mac** — [latest release (v2.25.1)](https://github.com/femisowems/clipkeep/releases/latest)
 - **Mac app** — [femisowems/clipkeep](https://github.com/femisowems/clipkeep)
 - **Mobile (Android & iOS)** — [femisowems/clipkeep-mobile](https://github.com/femisowems/clipkeep-mobile)
-- **Backend console** — [femisowems/clipkeep-backend-console](https://github.com/femisowems/clipkeep-backend-console)
 - **Privacy** — [clipkeep.starterdev.com/privacy](https://clipkeep.starterdev.com/privacy)
 
 ---
