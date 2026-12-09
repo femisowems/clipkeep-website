@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>ClipKeep — Privacy Policy</title>
+<meta name="description" content="The ClipKeep privacy policy — what information ClipKeep handles, in plain language.">
+<link rel="icon" type="image/svg+xml" href="assets/plain-k.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/plain-k-favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/plain-k-favicon-16.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --bg:#0E1513;
+  --bg2:#17201D;
+  --panel:#131C19;
+  --panel2:#1A2622;
+  --line:rgba(125,211,200,.16);
+  --line2:rgba(255,255,255,.08);
+  --ink:#F2F7F5;
+  --muted:#A7B8B2;
+  --dim:#71857E;
+  --teal:#387A6F;
+  --teal-bright:#7DD3C8;
+  --teal-deep:#1E4A43;
+  --mustard:#D9A441;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Sora',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+::selection{background:rgba(125,211,200,.35)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* ---------- background layers ---------- */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(60vw 40vw at 80% -10%,#1c2f2a 0%,transparent 60%),
+  radial-gradient(50vw 36vw at -10% 30%,#14211d 0%,transparent 60%),
+  var(--bg)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;display:block}
+.aurora .a1{width:62vw;height:62vw;left:-12vw;top:-20vw;background:rgba(56,122,111,.85);animation:drift1 22s ease-in-out infinite alternate}
+.aurora .a2{width:52vw;height:52vw;right:-14vw;top:6vh;background:rgba(125,211,200,.5);animation:drift2 27s ease-in-out infinite alternate}
+.aurora .a3{width:44vw;height:44vw;left:26vw;bottom:-24vw;background:rgba(217,164,65,.22);animation:drift3 31s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(14vw,10vh) scale(1.18) rotate(24deg)}}
+@keyframes drift2{to{transform:translate(-12vw,14vh) scale(1.12) rotate(-18deg)}}
+@keyframes drift3{to{transform:translate(-10vw,-12vh) scale(1.22) rotate(16deg)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:3px 3px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(14,21,19,.72);border-bottom:1px solid var(--line2)}
+.nav-in{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;flex:none}
+.brand img{height:40px;width:auto;display:block}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-links a{padding:9px 15px;border-radius:999px;color:var(--muted);font-size:15px;font-weight:500;transition:background .25s,color .25s}
+.nav-links a:hover{background:rgba(125,211,200,.1);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;
+  font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:16px;color:#fff;
+  background:linear-gradient(135deg,#4a9a8b,#387A6F 55%,#2c665c);
+  padding:14px 26px;border-radius:999px;min-height:48px;
+  box-shadow:0 10px 30px rgba(56,122,111,.35),inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(56,122,111,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.small{padding:10px 20px;font-size:14.5px;min-height:42px;margin-left:8px}
+
+/* ---------- policy ---------- */
+.policy{width:min(44rem,100% - 40px);margin-inline:auto;padding:72px 0 10px}
+.policy h1{font-size:clamp(32px,5vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:14px}
+.policy h2{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;margin-top:2.2rem;margin-bottom:.6rem;color:var(--ink)}
+.policy p{color:var(--muted);font-size:16.5px;line-height:1.65;margin-bottom:1rem}
+.policy p em{color:var(--dim)}
+.policy ul{color:var(--muted);font-size:16.5px;line-height:1.65;margin:0 0 1rem 1.25rem}
+.policy li{margin-bottom:.55rem}
+.policy strong{color:var(--ink);font-weight:600}
+.policy a{color:var(--teal-bright)}
+.policy a:hover{text-decoration:underline}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line2);margin-top:110px;padding:44px 0 40px}
+.foot-in{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px}
+.foot-brand img{width:32px;height:32px;display:block}
+.foot-slogan{color:var(--dim);font-size:14.5px}
+.foot-links{display:flex;gap:22px;margin-left:auto}
+.foot-links a{color:var(--muted);font-size:14.5px;font-weight:500}
+.foot-links a:hover{color:var(--teal-bright)}
+.foot-base{margin-top:26px;color:var(--dim);font-size:13.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .nav-links{display:none}
+  nav .btn.small{margin-left:auto}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .policy{width:calc(100% - 32px);padding-top:48px}
+  .foot-links{margin-left:0}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="ClipKeep home"><img src="assets/layered-k-lockup-reversed-580.png" alt="ClipKeep" width="290" height="79"></a>
+    <div class="nav-links">
+      <a href="/#demo">Search</a>
+      <a href="/#features">Features</a>
+      <a href="/#panel">The panel</a>
+      <a href="/#themes">Themes</a>
+    </div>
+    <a class="btn small" href="https://github.com/femisowems/clipkeep/releases/latest">Download for Mac</a>
+  </div>
+</nav>
+
+<main class="policy">
+<h1>Privacy Policy for ClipKeep</h1>
+<p><em>Last updated: December 3, 2026</em></p>
+<p>ClipKeep is a clipboard manager for macOS, made by StarterDev (Femi Sowemimo). This policy explains what information ClipKeep handles, in plain language.</p>
+<h2>The short version</h2>
+<ul>
+<li>Used without an account, ClipKeep is <strong>local-only</strong>: we collect nothing, and no clip content is sent anywhere. (The app does make two kinds of network requests on its own — link previews and update checks — explained below; neither sends clip content to us.)</li>
+<li>Sync ("ClipKeep Cloud") is <strong>opt-in</strong>. If you create an account and turn sync on, the clips in your history — except clips detected as secrets, which never sync — are stored on our servers so your devices can share them. That is the only reason they are there.</li>
+<li>We do not sell your data, show ads, or use third-party analytics or tracking.</li>
+</ul>
+<h2>What stays on your Mac</h2>
+<p>Your clipboard history (text, links, images, file references, and colours you copy), your settings, and your boards live in the app's local storage on your Mac. Copies macOS marks as concealed or transient (for example, passwords copied from password managers), and copies apps mark as auto-generated, are never captured at all.</p>
+<h2>Network requests the app makes</h2>
+<p>Even without an account, ClipKeep makes two kinds of requests:</p>
+<ul>
+<li><strong>Link previews.</strong> When you copy a link, ClipKeep fetches that page — and its preview image — directly from the site you copied the link from, to show the page's title and image on the card. That site (and its image host) receives the request from your Mac, as if you had visited it. No clip content is sent to us.</li>
+<li><strong>Update checks.</strong> ClipKeep checks GitHub — which hosts the app's update feed and releases — to learn whether a newer version exists, and downloads updates from there.</li>
+</ul>
+<h2>If you use ClipKeep Cloud (accounts + sync)</h2>
+<p>Creating an account is optional. If you do:</p>
+<ul>
+<li><strong>Account information.</strong> Your email address and a user identifier, managed by Amazon Cognito. You sign in with Google or with a one-time code sent to your email — ClipKeep never sees or stores a password.</li>
+<li><strong>Synced clips.</strong> When sync is on, your clips sync as a whole — there is no per-clip selection, and turning sync on includes the history already in the app (clips detected as secrets are the one exception: they never sync). Each synced clip can include text, links, image files, the recognized text of image clips (OCR), file names and sizes (not file contents), colours, the name and bundle identifier of the app each clip was copied from, timestamps, and pin/board assignments — stored in Amazon DynamoDB and Amazon S3 in the United States (AWS us-east-1), under your account only.</li>
+<li><strong>Device identifier.</strong> A random identifier for each device you sign in on, used to order changes between your devices.</li>
+</ul>
+<p>Sync can be turned off at any time in Settings; the app then goes back to being local-only.</p>
+<h2>Deleting your data</h2>
+<ul>
+<li>Deleting a clip on any synced device deletes it everywhere; deletion markers are kept for 30 days so all your devices can learn of the deletion, then expire automatically.</li>
+<li><strong>Delete Account</strong> (in the app's account settings) deletes your account, every synced clip and image, and your user record from the live service. This cannot be undone. Copies held in AWS's automatic point-in-time recovery backups expire within 35 days. Your local history on your Mac is not touched — deleting it is up to you, in the app.</li>
+</ul>
+<h2>Who else is involved</h2>
+<ul>
+<li><strong>Amazon Web Services</strong> hosts the account system and synced data.</li>
+<li><strong>Google</strong> provides the optional Google sign-in; if you use it, Google shares your email address and name with the account system.</li>
+<li><strong>GitHub</strong> hosts the app's update feed and release downloads.</li>
+<li>We do not share your information with anyone else, except if required by law.</li>
+</ul>
+<h2>Children</h2>
+<p>ClipKeep is not directed at children under 13, and we do not knowingly collect their information.</p>
+<h2>Changes to this policy</h2>
+<p>If this policy changes materially, we will update the date above and note the change here before it takes effect.</p>
+<h2>Contact</h2>
+<p>Questions about this policy or your data: femi@starterdev.com</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <span class="foot-brand"><img src="assets/layered-k-icon.svg" alt="" width="32" height="32">ClipKeep</span>
+      <span class="foot-slogan">Everything you copy, kept.</span>
+      <div class="foot-links">
+        <a href="https://github.com/femisowems/clipkeep/releases/latest">Download</a>
+        <a href="https://github.com/femisowems/clipkeep">GitHub</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+    <p class="foot-base">Built by Femi Sowemimo · StarterDev</p>
+  </div>
+</footer>
+
+</body>
+</html>
