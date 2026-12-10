@@ -431,6 +431,337 @@ html[data-theme="light"] .final .btn:hover{background:#FBEED3}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{transform:none}
 }
+
+/* ---------- Lagoon layout (light theme): full structural port of the Lagoon mockup ---------- */
+.layout-light{display:none}
+@media (prefers-color-scheme: light){
+  html:not([data-theme]) .layout-light{display:block}
+  html:not([data-theme]) .layout-dark{display:none}
+}
+html[data-theme="light"] .layout-light{display:block}
+html[data-theme="light"] .layout-dark{display:none}
+
+.layout-light{
+  --l-bg:#F7FAF8; --l-bg2:#EFF5F1; --l-card:#FFFFFF;
+  --l-ink:#17201D; --l-ink2:#46554F; --l-ink3:#75857E;
+  --l-teal:#387A6F; --l-tealdeep:#2A5F55; --l-tealsoft:#DCEBE6; --l-tealpale:#EAF3F0;
+  --l-mustard:#E9A13B; --l-mustardsoft:#FBEED3;
+  --l-line:#DCE6E0; --l-r:20px;
+  --l-shadow:0 1px 2px rgba(23,32,29,.05),0 12px 32px -12px rgba(42,95,85,.18);
+  --l-shadowlg:0 2px 4px rgba(23,32,29,.06),0 32px 64px -24px rgba(42,95,85,.30);
+  color:var(--l-ink);
+  font-size:17px; line-height:1.6;
+}
+.layout-light section{padding:104px 0 8px}
+.layout-light h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;line-height:1.12;letter-spacing:-.02em;color:var(--l-ink)}
+.layout-light h3{color:var(--l-ink)}
+.lg-serif{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;color:var(--l-teal)}
+.layout-light kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;font-weight:600;
+  background:#fff;border:1px solid var(--l-line);border-bottom-width:2.5px;border-radius:7px;padding:1px 7px;color:var(--l-ink2)}
+.lg-mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* reveal + rise */
+.lg-reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.lg-reveal.d1{transition-delay:.08s}.lg-reveal.d2{transition-delay:.16s}.lg-reveal.d3{transition-delay:.24s}
+.lg-reveal.in{opacity:1;transform:none}
+@keyframes lg-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.lg-rise{animation:lg-rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+
+/* section scaffold */
+.lg-kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--l-teal)}
+.lg-sec-head{max-width:720px}
+.lg-sec-head h2{margin-top:14px}
+.lg-intro{font-size:18px;color:var(--l-ink2);max-width:36em;margin-top:16px;line-height:1.6}
+
+/* buttons */
+.lg-btn{display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;
+  font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:15.5px;color:#fff;background:var(--l-teal);
+  padding:13px 24px;border-radius:999px;min-height:48px;
+  box-shadow:0 10px 24px -10px rgba(56,122,111,.65);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s}
+.lg-btn:hover{transform:translateY(-2px);background:var(--l-tealdeep)}
+.lg-btn.ghost{background:transparent;color:var(--l-ink);border:1px solid var(--l-line);box-shadow:none}
+.lg-btn.ghost:hover{border-color:var(--l-teal);background:#fff}
+.lg-btn.light{background:#fff;color:var(--l-tealdeep);box-shadow:0 16px 34px -14px rgba(0,0,0,.5)}
+.lg-btn.light:hover{background:var(--l-mustardsoft)}
+.lg-btn.outline-light{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.lg-btn.outline-light:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.7)}
+
+/* ---------- hero ---------- */
+.lg-hero{position:relative;overflow:hidden;padding:84px 0 40px}
+.lg-hero::before{content:"";position:absolute;width:900px;height:900px;right:-260px;top:-320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(127,179,167,.28),transparent 65%);pointer-events:none}
+.lg-hero::after{content:"";position:absolute;width:720px;height:720px;left:-240px;bottom:-300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(233,161,59,.16),transparent 65%);pointer-events:none}
+.lg-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.lg-eyebrow{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--l-line);
+  box-shadow:var(--l-shadow);border-radius:999px;padding:8px 16px;
+  font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--l-tealdeep)}
+.lg-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--l-mustard);animation:pulse 2.2s ease-in-out infinite}
+.lg-hero h1{font-size:clamp(46px,6.4vw,78px);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin-top:26px;color:var(--l-ink)}
+.lg-kept{position:relative;white-space:nowrap;color:var(--l-teal)}
+.lg-kept svg{position:absolute;left:0;bottom:-.16em;width:100%;height:.3em;overflow:visible}
+.lg-kept path{stroke-dasharray:100;stroke-dashoffset:100;animation:lg-draw 1s ease .9s forwards}
+@keyframes lg-draw{to{stroke-dashoffset:0}}
+.lg-sub{font-size:19.5px;color:var(--l-ink2);max-width:34em;margin-top:24px;line-height:1.6}
+.lg-sub strong{color:var(--l-ink);font-weight:600}
+.lg-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:34px}
+.lg-note{font-size:14px;color:var(--l-ink3)}
+.lg-hero-meta{display:flex;gap:14px 34px;flex-wrap:wrap;border-top:1px solid var(--l-line);margin-top:44px;padding-top:22px;
+  font-size:15px;color:var(--l-ink2)}
+.lg-hero-meta b{font-weight:700;color:var(--l-ink)}
+
+/* fan of clips */
+.lg-fan{position:relative;height:560px;perspective:1200px}
+.lg-clip{position:absolute;background:#fff;border:1px solid #DCE6E0;border-radius:16px;
+  box-shadow:var(--l-shadow);padding:16px 18px 13px;text-align:left;
+  transform:translate(var(--px,0px),var(--py,0px)) rotate(var(--rot,0deg));
+  animation:lg-cascade .8s cubic-bezier(.2,.7,.2,1) backwards,lg-floaty 7s ease-in-out infinite alternate}
+@keyframes lg-cascade{from{opacity:0;transform:translateY(90px) rotate(7deg) scale(.92)}to{opacity:1;transform:translate(var(--px,0px),var(--py,0px)) rotate(var(--rot,0deg)) scale(1)}}
+@keyframes lg-floaty{from{margin-top:-11px}to{margin-top:11px}}
+.lg-kind{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--l-ink3)}
+.lg-kind i{width:9px;height:9px;border-radius:3px;display:block;flex:none}
+.lg-cbody{margin-top:9px;font-size:15px;line-height:1.5;color:var(--l-ink)}
+.lg-cfoot{display:flex;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px solid #EFF5F1;
+  font-size:12.5px;font-weight:600;color:var(--l-ink3)}
+.lg-code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86em;background:var(--l-tealpale);color:var(--l-tealdeep);
+  border-radius:6px;padding:1px 6px;font-weight:600}
+.lg-swatches{display:flex;gap:7px;margin-top:10px}
+.lg-swatches i{flex:1;height:34px;border-radius:9px;display:block}
+.lg-skel{margin-top:10px;display:grid;gap:6px}
+.lg-skel i{display:block;height:8px;border-radius:4px;background:var(--l-tealsoft)}
+.lg-skel i:last-child{background:var(--l-mustardsoft)}
+.lg-c1{--rot:-5deg;top:6px;left:34px;z-index:3;width:300px;animation-delay:.25s,1.5s}
+.lg-c2{--rot:3.5deg;top:96px;right:0;z-index:4;width:288px;animation-delay:.45s,2s}
+.lg-c3{--rot:-2.5deg;top:238px;left:0;z-index:5;width:312px;animation-delay:.65s,1.2s}
+.lg-c4{--rot:5deg;top:352px;right:22px;z-index:2;width:272px;animation-delay:.85s,2.6s}
+.lg-c5{--rot:-4deg;bottom:0;left:96px;z-index:6;width:262px;animation-delay:1.05s,1.8s}
+.lg-c2 .lg-cbody{color:var(--l-tealdeep);font-weight:600;word-break:break-all}
+.lg-c3 .lg-cbody{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px}
+.lg-c4 .lg-cbody{font-size:13.5px}
+
+/* ---------- marquee ---------- */
+.lg-marquee{margin-top:64px;background:#fff;border-top:1px solid var(--l-line);border-bottom:1px solid var(--l-line);
+  padding:18px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lg-mtrack{display:flex;align-items:center;width:max-content;animation:lg-marquee 34s linear infinite}
+.lg-marquee:hover .lg-mtrack{animation-play-state:paused}
+@keyframes lg-marquee{to{transform:translateX(-50%)}}
+.lg-mitem{display:flex;align-items:center;font-weight:600;font-size:15.5px;color:var(--l-ink2);white-space:nowrap}
+.lg-dia{width:7px;height:7px;transform:rotate(45deg);margin:0 26px;flex:none;background:var(--l-teal)}
+.lg-mitem:nth-child(even) .lg-dia{background:var(--l-mustard)}
+
+/* ---------- features bento ---------- */
+.lg-feat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:52px}
+.lg-feat{grid-column:span 2;background:#fff;border:1px solid var(--l-line);border-radius:var(--l-r);
+  padding:30px 30px 28px;transition:transform .3s,box-shadow .3s}
+.lg-feat:hover{box-shadow:var(--l-shadow)}
+.lg-feat.wide{grid-column:span 4}
+.lg-feat.half{grid-column:span 3}
+.lg-feat .icon-tile{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;
+  background:var(--l-tealpale);color:var(--l-tealdeep);transition:transform .3s,background .3s}
+.lg-feat:hover .icon-tile{transform:rotate(-5deg) translateY(-2px);background:var(--l-tealsoft)}
+.lg-feat.warm .icon-tile{background:var(--l-mustardsoft);color:#9A6414}
+.lg-feat h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.lg-feat p{color:var(--l-ink2);font-size:15.5px;margin-top:9px;line-height:1.6}
+.lg-demo{margin-top:20px}
+.lg-searchdemo{display:flex;align-items:center;gap:10px;background:var(--l-bg);border:1px solid var(--l-line);
+  border-radius:13px;padding:11px 14px;font-size:15px}
+.lg-searchdemo .q{font-weight:700;color:var(--l-ink)}
+.lg-caret{width:2px;height:19px;background:var(--l-teal);animation:lg-blink 1.05s steps(1) infinite}
+@keyframes lg-blink{50%{opacity:0}}
+.lg-searchdemo kbd{margin-left:auto}
+.lg-mini-clips{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.lg-mini{background:#fff;border:1px solid var(--l-line);border-radius:13px;padding:12px 14px 10px}
+.lg-mini.hit{border-color:var(--l-teal);background:var(--l-tealpale)}
+.lg-mini.dim{opacity:.42}
+.lg-mini .lg-cbody{font-size:13.5px;margin-top:6px}
+.lg-mini .lg-cfoot{font-size:11.5px;margin-top:8px;padding-top:7px}
+.lg-keys{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.lg-keys .key{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:21px;font-weight:600;
+  background:#fff;border:1px solid var(--l-line);border-bottom-width:3px;border-radius:11px;
+  width:52px;height:52px;display:grid;place-items:center;color:var(--l-ink);box-shadow:var(--l-shadow)}
+.lg-keys .flow{color:var(--l-ink3);font-size:14.5px;font-weight:600}
+.lg-boardchips{display:flex;gap:8px;flex-wrap:wrap}
+.lg-bchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--l-line);background:#fff;
+  border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--l-ink2)}
+.lg-bchip i{width:8px;height:8px;border-radius:50%;display:block}
+.lg-term{background:#1C2A26;border-radius:13px;padding:16px 18px;font-family:'JetBrains Mono',ui-monospace,monospace;
+  font-size:14px;line-height:1.65;color:#E8F0EC}
+.lg-term .ph{background:rgba(233,161,59,.16);color:#F2C57C;border-radius:6px;padding:1px 6px}
+.lg-term .filled{color:#9FD3C4}
+.lg-expire .bar{height:8px;border-radius:99px;background:var(--l-mustardsoft);overflow:hidden}
+.lg-expire .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--l-mustard),#D97E2B);
+  transform-origin:left;animation:lg-expire 6s linear infinite}
+@keyframes lg-expire{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.lg-expire .labels{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--l-ink3);margin-top:8px}
+.lg-stack{position:relative;height:74px}
+.lg-stack i{position:absolute;left:0;right:0;height:30px;border-radius:10px;border:1px solid var(--l-line);
+  background:#fff;display:flex;align-items:center;padding:0 14px;font-style:normal;
+  font-size:13px;font-weight:600;color:var(--l-ink3);transition:transform .35s}
+.lg-stack i:nth-child(1){bottom:0}
+.lg-stack i:nth-child(2){bottom:19px}
+.lg-stack i:nth-child(3){bottom:38px;color:var(--l-tealdeep);border-color:#C6DAD2;background:var(--l-tealpale)}
+.lg-feat:hover .lg-stack i:nth-child(1){transform:translateY(3px)}
+.lg-feat:hover .lg-stack i:nth-child(3){transform:translateY(-4px)}
+
+/* ---------- panel section ---------- */
+.lg-panel-sec{margin-top:40px}
+.lg-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.lg-step .num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  font-weight:700;font-size:16px;background:var(--l-ink);color:#fff;transform:rotate(-4deg);margin-bottom:15px}
+.lg-step:nth-child(2) .num{background:var(--l-teal);transform:rotate(3deg)}
+.lg-step:nth-child(3) .num{background:var(--l-mustard);color:var(--l-ink)}
+.lg-step h3{font-size:17.5px;font-weight:600}
+.lg-step p{color:var(--l-ink2);font-size:15px;margin-top:6px;line-height:1.6}
+.lg-desktop{margin-top:44px;border-radius:26px;overflow:hidden;box-shadow:var(--l-shadowlg);position:relative;
+  background:linear-gradient(150deg,#BFE0D2 0%,#8FC4B2 42%,#5E9C8B 78%,#47806F 100%)}
+.lg-desktop::before{content:"";position:absolute;width:480px;height:480px;right:-120px;top:-180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(233,161,59,.5),transparent 65%)}
+.lg-desktop::after{content:"";position:absolute;width:420px;height:420px;left:-120px;bottom:-200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.lg-menubar{position:relative;z-index:2;display:flex;align-items:center;gap:20px;padding:11px 18px;
+  background:rgba(247,250,248,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-size:13.5px;font-weight:600;color:#22332D;border-bottom:1px solid rgba(255,255,255,.35)}
+.lg-menubar .app{font-weight:700}
+.lg-menubar .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.lg-mbpill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 12px 4px 6px;
+  box-shadow:0 2px 8px rgba(23,32,29,.12)}
+.lg-mbpill img{width:19px;height:19px;display:block}
+.lg-stage{position:relative;z-index:1;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:44px 24px 34px}
+.lg-ghost{font-size:clamp(24px,3.6vw,38px);font-weight:700;line-height:1.2;color:rgba(255,255,255,.92);
+  text-shadow:0 2px 24px rgba(23,32,29,.25);max-width:22em}
+.lg-ghost .lg-serif{color:#fff}
+.lg-copybtn{margin-top:24px;display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;
+  font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:15.5px;color:var(--l-tealdeep);
+  background:rgba(255,255,255,.92);padding:13px 24px;border-radius:999px;min-height:48px;
+  box-shadow:0 14px 30px -12px rgba(23,32,29,.45);transition:transform .25s,background .25s}
+.lg-copybtn:hover{transform:translateY(-2px);background:#fff}
+.lg-panel{position:relative;z-index:1;margin:0 14px 14px;border-radius:20px;padding:16px 18px 18px;
+  background:rgba(250,252,251,.88);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 30px 60px -20px rgba(23,32,29,.4)}
+.lg-panel-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lg-psearch{flex:1;min-width:210px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--l-line);
+  border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--l-ink3)}
+.lg-psearch .q{color:var(--l-ink);font-weight:600}
+.lg-ptabs{display:flex;gap:4px}
+.lg-ptabs span{padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--l-ink3)}
+.lg-ptabs span.on{background:var(--l-ink);color:#fff}
+.lg-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+.lg-pclip{background:#fff;border:1px solid var(--l-line);border-radius:14px;padding:13px 14px 11px;min-height:148px;
+  box-shadow:0 1px 2px rgba(23,32,29,.04);text-align:left}
+.lg-pclip .lg-cbody{font-size:13.5px;margin-top:7px}
+.lg-pclip .lg-cfoot{font-size:11.5px;margin-top:9px;padding-top:8px}
+.lg-pclip.mono-body .lg-cbody{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px;word-break:break-all}
+.lg-pclip.fresh{animation:lg-clipIn .75s cubic-bezier(.2,.7,.2,1);border-color:var(--l-teal);
+  box-shadow:0 0 0 3px rgba(56,122,111,.18),var(--l-shadow)}
+@keyframes lg-clipIn{from{opacity:0;transform:translateY(-46px) rotate(-3deg) scale(.94)}to{opacity:1;transform:none}}
+.lg-pclip.leaving{animation:lg-clipOut .4s ease forwards}
+@keyframes lg-clipOut{to{opacity:0;transform:translateX(26px) scale(.95)}}
+.lg-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  margin-top:15px;padding-top:12px;border-top:1px solid var(--l-line);
+  font-size:12.5px;font-weight:600;color:var(--l-ink3)}
+
+/* ---------- themes & sync ---------- */
+.lg-theme-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:52px}
+.lg-tcard{background:#fff;border:1px solid var(--l-line);border-radius:var(--l-r);padding:32px;box-shadow:0 1px 2px rgba(23,32,29,.04)}
+.lg-tcard h3{font-size:22px;font-weight:600}
+.lg-tcard>p{color:var(--l-ink2);font-size:15.5px;margin-top:9px;line-height:1.6}
+.lg-preview{--tp-bg:#EFF5F1;--tp-card:#FFFFFF;--tp-ink:#17201D;--tp-dim:#75857E;--tp-line:#DCE6E0;
+  background:var(--tp-bg);border-radius:16px;padding:18px;margin-top:22px;
+  transition:background .55s}
+.lg-preview .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lg-tclip{background:var(--tp-card);border:1px solid var(--tp-line);border-radius:12px;padding:11px 12px 9px;
+  transition:background .55s,border-color .55s}
+.lg-tclip .lg-kind{color:var(--tp-dim);transition:color .55s}
+.lg-tclip .lg-cbody{font-size:12.5px;color:var(--tp-ink);margin-top:6px;transition:color .55s}
+.lg-tclip .lg-cfoot{color:var(--tp-dim);border-top-color:var(--tp-line);font-size:11px;margin-top:8px;padding-top:7px;transition:color .55s,border-color .55s}
+.lg-tbtns{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.lg-tbtn{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;min-height:44px;border-radius:999px;
+  background:#fff;border:1.5px solid var(--l-line);color:var(--l-ink2);cursor:pointer;
+  font-family:'Sora',system-ui,sans-serif;font-size:14.5px;font-weight:600;transition:border-color .25s,box-shadow .25s,color .25s}
+.lg-tbtn .dots{display:inline-flex}
+.lg-tbtn .dots i{width:16px;height:16px;border-radius:50%;display:block;border:2px solid #fff}
+.lg-tbtn .dots i+i{margin-left:-6px}
+.lg-tbtn:hover{border-color:var(--l-teal);color:var(--l-ink)}
+.lg-tbtn.on{border-color:var(--l-teal);color:var(--l-ink);box-shadow:0 6px 18px -8px rgba(56,122,111,.55)}
+.lg-devices{position:relative;display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding:0 6px}
+.lg-devices::before{content:"";position:absolute;left:8%;right:8%;top:34px;border-top:2px dashed #C6DAD2}
+.lg-pulse-dot{position:absolute;top:29px;left:8%;width:12px;height:12px;border-radius:50%;background:var(--l-mustard);
+  box-shadow:0 0 0 5px var(--l-mustardsoft);animation:lg-travel 4.6s ease-in-out infinite;z-index:1}
+@keyframes lg-travel{0%,12%{left:8%}50%{left:47%}88%,100%{left:86%}}
+.lg-device{position:relative;z-index:1;width:88px;text-align:center}
+.lg-device .tile{width:68px;height:68px;margin:0 auto;border-radius:20px;background:var(--l-tealpale);
+  display:grid;place-items:center;color:var(--l-tealdeep)}
+.lg-device .name{font-weight:700;font-size:15px;margin-top:10px;color:var(--l-ink)}
+.lg-device .cap{font-size:12.5px;color:var(--l-ink3)}
+.lg-sync-note{display:flex;gap:11px;align-items:flex-start;background:var(--l-tealpale);border-radius:14px;
+  padding:15px 17px;margin-top:26px;color:var(--l-tealdeep);font-weight:600;font-size:14.5px;line-height:1.55}
+.lg-sync-note svg{flex:none;margin-top:2px}
+
+/* ---------- CTA band ---------- */
+.lg-cta{margin-top:110px;border-radius:30px;padding:74px 56px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#2A5F55,#387A6F 55%,#478A7B);color:#fff;box-shadow:var(--l-shadowlg)}
+.lg-cta .sq{position:absolute;width:230px;height:230px;border-radius:26px;border:1.5px solid rgba(255,255,255,.22);pointer-events:none}
+.lg-cta .sq1{left:-70px;top:-90px;transform:rotate(-14deg);background:rgba(233,161,59,.20)}
+.lg-cta .sq2{right:-60px;bottom:-110px;transform:rotate(12deg);background:rgba(255,255,255,.08)}
+.lg-cta .icon{width:76px;height:76px;margin:0 auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.3));
+  animation:lg-floaty 6s ease-in-out infinite alternate}
+.lg-cta h2{color:#fff;font-size:clamp(32px,4.6vw,50px);margin-top:26px}
+.lg-cta h2 .lg-serif{color:#F2C57C}
+.lg-cta p{color:rgba(255,255,255,.85);font-size:17.5px;max-width:52ch;margin:20px auto 0;line-height:1.6}
+.lg-cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;position:relative;z-index:1}
+
+/* ---------- footer ---------- */
+.lg-footer{border-top:1px solid var(--l-line);margin-top:84px;padding:44px 0 52px}
+.lg-foot-in{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.lg-foot-in .lockup{height:38px;width:auto;display:block}
+.lg-foot-in .slogan{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;color:var(--l-ink2)}
+.lg-foot-links{display:flex;gap:9px;margin-left:auto;flex-wrap:wrap}
+.lg-foot-links a{border:1px solid var(--l-line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--l-ink2);
+  transition:border-color .25s,color .25s,background .25s}
+.lg-foot-links a:hover{border-color:var(--l-teal);color:var(--l-tealdeep);background:#fff}
+.lg-foot-base{display:flex;gap:12px 34px;flex-wrap:wrap;border-top:1px solid #EFF5F1;margin-top:30px;padding-top:20px;
+  color:var(--l-ink3);font-size:13.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .lg-hero-grid{grid-template-columns:1fr}
+  .lg-fan{height:500px;max-width:560px;margin:10px auto 0;width:100%}
+  .lg-feat{grid-column:span 3}
+  .lg-feat.wide{grid-column:span 6}
+  .lg-steps{grid-template-columns:1fr}
+  .lg-strip{grid-template-columns:repeat(3,1fr)}
+  .lg-strip .lg-pclip:nth-child(n+4){display:none}
+  .lg-theme-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .layout-light section{padding-top:76px}
+  .lg-fan{height:470px}
+  .lg-fan .lg-clip{width:min(264px,76vw)}
+  .lg-fan .lg-c3{width:min(280px,80vw)}
+  .lg-fan .lg-c1{left:6px}
+  .lg-fan .lg-c5{left:44px}
+  .lg-feat,.lg-feat.wide,.lg-feat.half{grid-column:span 6}
+  .lg-mini-clips{grid-template-columns:1fr}
+  .lg-strip{grid-template-columns:1fr 1fr}
+  .lg-strip .lg-pclip:nth-child(n+3){display:none}
+  .lg-preview .row{grid-template-columns:1fr}
+  .lg-preview .lg-tclip:nth-child(n+2){display:none}
+  .lg-cta{padding:56px 26px}
+  .lg-tcard{padding:26px 22px}
+  .lg-foot-links{margin-left:0}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .layout-light .lg-reveal{opacity:1;transform:none}
+  .layout-light .lg-clip{opacity:1}
+  .lg-kept path{stroke-dashoffset:0;animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -450,6 +781,8 @@ html[data-theme="light"] .final .btn:hover{background:#FBEED3}
     <a class="btn small" href="https://github.com/femisowems/clipkeep/releases/latest">Download for Mac</a>
   </div>
 </nav>
+
+<div class="layout-dark">
 
 <header class="hero">
   <div class="wrap">
@@ -646,6 +979,326 @@ html[data-theme="light"] .final .btn:hover{background:#FBEED3}
     <p class="foot-base">Built by Femi Sowemimo · StarterDev</p>
   </div>
 </footer>
+</div>
+
+<div class="layout-light">
+<header class="lg-hero">
+  <div class="wrap">
+    <div class="lg-hero-grid">
+      <div>
+        <span class="lg-eyebrow lg-rise" style="animation-delay:.05s"><span class="dot"></span>Native macOS · Android &amp; iOS companion</span>
+        <h1 class="lg-rise" style="animation-delay:.15s">Everything you copy, <span class="lg-kept lg-serif">kept.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 140 6, 196 13" fill="none" stroke="#E9A13B" stroke-width="5" stroke-linecap="round" pathLength="100"/></svg></span></h1>
+        <p class="lg-sub lg-rise" style="animation-delay:.3s"><strong>ClipKeep is a native macOS clipboard manager</strong> with an Android &amp; iOS companion — searchable history, OCR, boards, snippets, and cloud sync. Copy it once; find it whenever.</p>
+        <div class="lg-ctas lg-rise" style="animation-delay:.45s">
+          <a class="lg-btn" href="https://github.com/femisowems/clipkeep/releases/latest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            Download for Mac</a>
+          <a class="lg-btn ghost" href="https://github.com/femisowems/clipkeep">View on GitHub</a>
+          <span class="lg-note">v2.25.1 · free</span>
+        </div>
+        <div class="lg-hero-meta lg-rise" style="animation-delay:.6s">
+          <span><b>⌘⇧V</b> quick paste</span>
+          <span><b>OCR</b> text from images</span>
+          <span><b>Sync</b> Mac · Android · iOS</span>
+        </div>
+      </div>
+
+      <div class="lg-fan" id="lgFan" aria-hidden="true">
+        <article class="lg-clip lg-c1" data-depth="14">
+          <div class="lg-kind"><i style="background:#387A6F"></i>Text</div>
+          <div class="lg-cbody">“The panel should feel like it was always there — one keystroke away.”</div>
+          <div class="lg-cfoot"><span>2 min ago</span><span>Notes</span></div>
+        </article>
+        <article class="lg-clip lg-c2" data-depth="24">
+          <div class="lg-kind"><i style="background:#E9A13B"></i>Link</div>
+          <div class="lg-cbody">github.com/femisowems/clipkeep</div>
+          <div class="lg-cfoot"><span>9 min ago</span><span>Safari</span></div>
+        </article>
+        <article class="lg-clip lg-c3" data-depth="8">
+          <div class="lg-kind"><i style="background:#7FB3A7"></i>Colour</div>
+          <div class="lg-swatches"><i style="background:#387A6F"></i><i style="background:#7FB3A7"></i><i style="background:#E9A13B"></i><i style="background:#17201D"></i></div>
+          <div class="lg-cbody">#387A6F · #E9A13B</div>
+          <div class="lg-cfoot"><span>14 min ago</span><span>Figma</span></div>
+        </article>
+        <article class="lg-clip lg-c4" data-depth="20">
+          <div class="lg-kind"><i style="background:#B4658F"></i>Image · OCR</div>
+          <div class="lg-skel"><i style="width:100%"></i><i style="width:78%"></i><i style="width:56%"></i></div>
+          <div class="lg-cbody">Text recognised — tap to copy it out.</div>
+          <div class="lg-cfoot"><span>21 min ago</span><span>Screenshot</span></div>
+        </article>
+        <article class="lg-clip lg-c5" data-depth="30">
+          <div class="lg-kind"><i style="background:#4A6FA5"></i>Snippet</div>
+          <div class="lg-cbody">Hi <span class="lg-code">{name}</span>, your invoice <span class="lg-code">{number}</span> is ready.</div>
+          <div class="lg-cfoot"><span>Pinned</span><span>Snippets</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="lg-marquee" aria-hidden="true">
+    <div class="lg-mtrack" id="lgMtrack">
+      <span class="lg-mitem">Searchable history<span class="lg-dia"></span></span>
+      <span class="lg-mitem">OCR on images<span class="lg-dia"></span></span>
+      <span class="lg-mitem">Pinboards<span class="lg-dia"></span></span>
+      <span class="lg-mitem">Snippets with fill-ins<span class="lg-dia"></span></span>
+      <span class="lg-mitem">Paste Stack<span class="lg-dia"></span></span>
+      <span class="lg-mitem">⌘⇧V quick paste<span class="lg-dia"></span></span>
+      <span class="lg-mitem">Secret auto-expire<span class="lg-dia"></span></span>
+      <span class="lg-mitem">Cloud sync<span class="lg-dia"></span></span>
+      <span class="lg-mitem">Four themes<span class="lg-dia"></span></span>
+      <span class="lg-mitem">Checksum-verified updates<span class="lg-dia"></span></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="features">
+  <div class="wrap">
+    <div class="lg-sec-head lg-reveal">
+      <p class="lg-kicker">Why ClipKeep</p>
+      <h2>Your clipboard, with a <span class="lg-serif">memory.</span></h2>
+      <p class="lg-intro">macOS forgets everything but the last thing you copied. ClipKeep keeps the lot — and makes it effortless to get back.</p>
+    </div>
+
+    <div class="lg-feat-grid">
+      <article class="lg-feat wide lg-reveal">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></div>
+        <h3>Searchable clipboard history</h3>
+        <p>Text, links, images, colours and files — every clip kept and instantly searchable. Type a word you half-remember and the clip finds you.</p>
+        <div class="lg-demo">
+          <div class="lg-searchdemo">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#387A6F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <span class="q">invoice</span><span class="lg-caret"></span>
+            <kbd>⌘⇧V</kbd>
+          </div>
+          <div class="lg-mini-clips">
+            <div class="lg-mini hit">
+              <div class="lg-kind"><i style="background:#387A6F"></i>Text</div>
+              <div class="lg-cbody">Invoice #0012 — balance due on receipt.</div>
+              <div class="lg-cfoot"><span>Yesterday</span><span>Mail</span></div>
+            </div>
+            <div class="lg-mini dim">
+              <div class="lg-kind"><i style="background:#E9A13B"></i>Link</div>
+              <div class="lg-cbody">starterdev.io/work</div>
+              <div class="lg-cfoot"><span>2 days ago</span><span>Safari</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="lg-feat lg-reveal d1">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></div>
+        <h3>Quick paste, ⌘⇧V</h3>
+        <p>One shortcut summons the panel over whatever you're doing. Arrow to a clip, hit return, keep typing. Your flow never breaks.</p>
+        <div class="lg-demo lg-keys">
+          <span class="key">⌘</span><span class="key">⇧</span><span class="key">V</span>
+          <span class="flow">→ panel → paste</span>
+        </div>
+      </article>
+
+      <article class="lg-feat lg-reveal">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 3 3 3.5-3.5L20 17"/></svg></div>
+        <h3>OCR on images</h3>
+        <p>Copy a screenshot, get the words out of it. ClipKeep reads text inside images so it's searchable — and pasteable as plain text.</p>
+      </article>
+
+      <article class="lg-feat lg-reveal d1">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></div>
+        <h3>Pinboards</h3>
+        <p>Group the clips you reach for again and again into boards — per project, per client, per mood. Pinned, organised, out of the stream.</p>
+        <div class="lg-demo lg-boardchips">
+          <span class="lg-bchip"><i style="background:#387A6F"></i>Client work</span>
+          <span class="lg-bchip"><i style="background:#E9A13B"></i>Design tokens</span>
+          <span class="lg-bchip"><i style="background:#B4658F"></i>Replies</span>
+        </div>
+      </article>
+
+      <article class="lg-feat lg-reveal d2">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></div>
+        <h3>Snippets with fill-ins</h3>
+        <p>Save the text you type every day once, with {placeholders} ClipKeep asks you to fill in as you paste.</p>
+        <div class="lg-demo lg-term">Hi <span class="ph">{name:there}</span>,<br>your order <span class="filled">#4821</span> has shipped.</div>
+      </article>
+
+      <article class="lg-feat half warm lg-reveal">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg></div>
+        <h3>Secrets expire themselves</h3>
+        <p>Passwords, tokens and one-time codes are detected on copy and auto-expired from history — kept just long enough to paste, never longer.</p>
+        <div class="lg-demo lg-expire">
+          <div class="bar"><div class="fill"></div></div>
+          <div class="labels"><span>Secret detected</span><span>auto-expires</span></div>
+        </div>
+      </article>
+
+      <article class="lg-feat half lg-reveal d1">
+        <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></div>
+        <h3>Paste Stack</h3>
+        <p>Queue up a run of clips, then paste them one after another in order. Copy five things here, drop them there — no window-switching ping-pong.</p>
+        <div class="lg-demo lg-stack" aria-hidden="true">
+          <i>3 · closing line</i>
+          <i>2 · the details</i>
+          <i>1 · opening line — next paste</i>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="panel" class="lg-panel-sec">
+  <div class="wrap">
+    <div class="lg-sec-head lg-reveal">
+      <p class="lg-kicker">How it works</p>
+      <h2>Copy anything. It's <span class="lg-serif">already saved.</span></h2>
+      <p class="lg-intro">ClipKeep lives quietly in your menu bar. Everything you copy flows into the panel — press the button and watch it happen.</p>
+    </div>
+
+    <div class="lg-steps">
+      <div class="lg-step lg-reveal">
+        <div class="num">1</div>
+        <h3>Copy as usual</h3>
+        <p>Text, a link, an image, a colour — ⌘C anywhere on your Mac.</p>
+      </div>
+      <div class="lg-step lg-reveal d1">
+        <div class="num">2</div>
+        <h3>Press ⌘⇧V</h3>
+        <p>The panel rises from the bottom of your screen with your history.</p>
+      </div>
+      <div class="lg-step lg-reveal d2">
+        <div class="num">3</div>
+        <h3>Paste it back</h3>
+        <p>Search, pick, return. The clip lands exactly where you left off.</p>
+      </div>
+    </div>
+
+    <div class="lg-desktop lg-reveal" id="lgDesktop">
+      <div class="lg-menubar">
+        <span class="app">Finder</span><span>File</span><span>Edit</span>
+        <span class="right"><span class="lg-mbpill"><img src="assets/layered-k-icon.svg" alt="" width="19" height="19">ClipKeep</span><span>Wed 9 Dec&nbsp;&nbsp;3:37 PM</span></span>
+      </div>
+      <div class="lg-stage">
+        <p class="lg-ghost">Whatever you copy next, <span class="lg-serif">ClipKeep keeps it.</span></p>
+        <button type="button" class="lg-copybtn" id="lgCopyBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>
+          Copy something</button>
+      </div>
+      <div class="lg-panel">
+        <div class="lg-panel-head">
+          <div class="lg-psearch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#387A6F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <span class="q" id="lgQuery"></span><span class="lg-caret"></span>
+          </div>
+          <div class="lg-ptabs" aria-hidden="true"><span class="on">History</span><span>Boards</span><span>Snippets</span></div>
+        </div>
+        <div class="lg-strip" id="lgStrip"></div>
+        <div class="lg-panel-foot">
+          <span><kbd>⌘⇧V</kbd> open panel</span>
+          <span>Everything you copy, kept.</span>
+          <span><kbd>↵</kbd> paste clip</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="themes">
+  <div class="wrap">
+    <div class="lg-sec-head lg-reveal">
+      <p class="lg-kicker">Make it yours</p>
+      <h2>Four themes. <span class="lg-serif">Every device.</span></h2>
+      <p class="lg-intro">Dress the panel to match your desktop, then sign in once and your clips follow you from Mac to phone.</p>
+    </div>
+
+    <div class="lg-theme-grid">
+      <div class="lg-tcard lg-reveal">
+        <h3>Pick a theme</h3>
+        <p>Warm Tint, Midnight, Ember and Lagoon — tap one to preview it on the panel.</p>
+        <div class="lg-preview" id="lgPreview">
+          <div class="row">
+            <div class="lg-tclip">
+              <div class="lg-kind"><i style="background:#387A6F"></i>Text</div>
+              <div class="lg-cbody">Everything you copy, kept.</div>
+              <div class="lg-cfoot"><span>now</span><span>ClipKeep</span></div>
+            </div>
+            <div class="lg-tclip">
+              <div class="lg-kind"><i style="background:#E9A13B"></i>Link</div>
+              <div class="lg-cbody lg-mono" style="font-size:11.5px;word-break:break-all">github.com/femisowems/clipkeep</div>
+              <div class="lg-cfoot"><span>4 min</span><span>Safari</span></div>
+            </div>
+            <div class="lg-tclip">
+              <div class="lg-kind"><i style="background:#B4658F"></i>Image · OCR</div>
+              <div class="lg-cbody">“Meeting moved to Thursday, 10 AM.”</div>
+              <div class="lg-cfoot"><span>12 min</span><span>Screenshot</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="lg-tbtns" role="group" aria-label="Preview a panel theme">
+          <button type="button" class="lg-tbtn" data-lg-theme="warm"><span class="dots"><i style="background:#F6E8D8"></i><i style="background:#C97B4A"></i></span>Warm Tint</button>
+          <button type="button" class="lg-tbtn" data-lg-theme="midnight"><span class="dots"><i style="background:#14181D"></i><i style="background:#387A6F"></i></span>Midnight</button>
+          <button type="button" class="lg-tbtn" data-lg-theme="ember"><span class="dots"><i style="background:#2A1A14"></i><i style="background:#E2703A"></i></span>Ember</button>
+          <button type="button" class="lg-tbtn on" data-lg-theme="lagoon"><span class="dots"><i style="background:#EFF5F1"></i><i style="background:#387A6F"></i></span>Lagoon</button>
+        </div>
+      </div>
+
+      <div class="lg-tcard lg-reveal d1">
+        <h3>Cloud sync, everywhere</h3>
+        <p>Copy on your Mac, paste on your phone. One account syncs your library across Mac, Android and iOS.</p>
+        <div class="lg-devices">
+          <span class="lg-pulse-dot" aria-hidden="true"></span>
+          <div class="lg-device">
+            <div class="tile"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="10" rx="1.6"/><path d="M2.5 19h19"/></svg></div>
+            <div class="name">Mac</div><div class="cap">native app</div>
+          </div>
+          <div class="lg-device">
+            <div class="tile"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg></div>
+            <div class="name">Android</div><div class="cap">companion</div>
+          </div>
+          <div class="lg-device">
+            <div class="tile"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10 5h4"/></svg></div>
+            <div class="name">iOS</div><div class="cap">companion</div>
+          </div>
+        </div>
+        <div class="lg-sync-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+          <span>Same account, same library — sign in on each device and your clips are simply there.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg-cta lg-reveal">
+      <span class="sq sq1" aria-hidden="true"></span><span class="sq sq2" aria-hidden="true"></span>
+      <img class="icon" src="assets/layered-k-icon.svg" alt="" width="76" height="76">
+      <h2>Stop losing what you<br><span class="lg-serif">just copied.</span></h2>
+      <p>Download ClipKeep for Mac — v2.25.1, with an Android &amp; iOS companion and checksum-verified updates.</p>
+      <div class="row">
+        <a class="lg-btn light" href="https://github.com/femisowems/clipkeep/releases/latest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          Download for Mac</a>
+        <a class="lg-btn outline-light" href="https://github.com/femisowems/clipkeep">GitHub repo</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="lg-footer">
+  <div class="wrap">
+    <div class="lg-foot-in">
+      <img class="lockup" src="assets/layered-k-lockup-580.png" alt="ClipKeep" width="290" height="79">
+      <span class="slogan">Everything you copy, kept.</span>
+      <div class="lg-foot-links">
+        <a href="https://github.com/femisowems/clipkeep">GitHub</a>
+        <a href="https://github.com/femisowems/clipkeep/releases/latest">Latest release · v2.25.1</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+    <div class="lg-foot-base">
+      <span>Built by Femi Sowemimo · StarterDev</span>
+      <span>Native macOS clipboard manager with an Android &amp; iOS companion.</span>
+    </div>
+  </div>
+</footer>
+
+</div>
 
 <script>
 (function(){
@@ -855,6 +1508,203 @@ html[data-theme="light"] .final .btn:hover{background:#FBEED3}
     });
   });
 })();
+</script>
+<script>
+(function(){
+  "use strict";
+  var lightTree = document.querySelector(".layout-light");
+  if(!lightTree) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function lightActive(){
+    var t = document.documentElement.getAttribute("data-theme");
+    if(t === "light") return true;
+    if(t === "dark") return false;
+    return window.matchMedia("(prefers-color-scheme: light)").matches;
+  }
+
+  /* ---------- marquee: duplicate the track once for the seamless loop ---------- */
+  var mtrack = document.getElementById("lgMtrack");
+  if(mtrack) mtrack.innerHTML += mtrack.innerHTML;
+
+  /* ---------- scroll reveals (with the mockup's 2.6s force-reveal fallback) ---------- */
+  var lgReveals = lightTree.querySelectorAll(".lg-reveal");
+  if("IntersectionObserver" in window && !reduced){
+    var lgIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); lgIO.unobserve(e.target); }
+      });
+    }, {threshold: .08});
+    lgReveals.forEach(function(el){ lgIO.observe(el); });
+    setTimeout(function(){
+      lgReveals.forEach(function(el){ el.classList.add("in"); });
+    }, 2600);
+  } else {
+    lgReveals.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- hero fan parallax (fine pointers only) ---------- */
+  var fan = document.getElementById("lgFan");
+  if(fan && window.matchMedia("(pointer: fine)").matches && !reduced){
+    var fanCards = fan.querySelectorAll(".lg-clip");
+    fan.addEventListener("mousemove", function(e){
+      var r = fan.getBoundingClientRect();
+      var nx = ((e.clientX - r.left) / r.width - .5) * 2;
+      var ny = ((e.clientY - r.top) / r.height - .5) * 2;
+      fanCards.forEach(function(c){
+        var d = parseFloat(c.getAttribute("data-depth")) || 0;
+        c.style.setProperty("--px", (nx * d) + "px");
+        c.style.setProperty("--py", (ny * d * .7) + "px");
+      });
+    });
+    fan.addEventListener("mouseleave", function(){
+      fanCards.forEach(function(c){
+        c.style.setProperty("--px", "0px");
+        c.style.setProperty("--py", "0px");
+      });
+    });
+  }
+
+  /* ---------- live panel demo ---------- */
+  var KIND_DOT = {"Text":"#387A6F","Link":"#E9A13B","Colour":"#7FB3A7","Snippet":"#4A6FA5","Image · OCR":"#B4658F","File":"#8A7B4F"};
+  var MONO_KINDS = {"Link":1,"Colour":1,"File":1};
+  var SEED = [
+    {kind:"Text",       body:"Panel rises from the bottom — history at a glance.", when:"3 min ago",  src:"Notes"},
+    {kind:"Link",       body:"starterdev.io",                                      when:"8 min ago",  src:"Safari"},
+    {kind:"Colour",     body:"#E9A13B — mustard",                                  when:"12 min ago", src:"Figma"},
+    {kind:"Snippet",    body:"Hi {name}, quick update on {project}…",              when:"Pinned",     src:"Snippets"},
+    {kind:"File",       body:"release-notes.md",                                   when:"26 min ago", src:"Finder"}
+  ];
+  var POOL = [
+    {kind:"Text",       body:"“Ship the small thing today; polish follows.”",            src:"Notes"},
+    {kind:"Link",       body:"github.com/femisowems/clipkeep/releases",                  src:"Safari"},
+    {kind:"Colour",     body:"#387A6F — Lagoon teal",                                     src:"Figma"},
+    {kind:"Image · OCR",body:"“Standup moved to 9:30 — bring the demo.”",                src:"Screenshot"},
+    {kind:"Snippet",    body:"Thanks {name} — sending this over today.",                 src:"Snippets"},
+    {kind:"File",       body:"clipkeep-v2.25.1.zip · 18.4 MB",                           src:"Finder"},
+    {kind:"Text",       body:"Everything you copy, kept.",                               src:"ClipKeep"},
+    {kind:"Link",       body:"femisowems.github.io/clipkeep/privacy.html",               src:"Arc"}
+  ];
+  var strip = document.getElementById("lgStrip");
+  var poolIdx = 0;
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function bodyHTML(text){
+    return text.split(/(\{[^}]+\})/g).map(function(part){
+      return /^\{[^}]+\}$/.test(part) ? '<span class="lg-code">' + esc(part) + "</span>" : esc(part);
+    }).join("");
+  }
+  function clipEl(clip, when){
+    var el = document.createElement("article");
+    el.className = "lg-pclip" + (MONO_KINDS[clip.kind] ? " mono-body" : "");
+    el.innerHTML = '<div class="lg-kind"><i></i><span></span></div><div class="lg-cbody"></div>' +
+      '<div class="lg-cfoot"><span class="w"></span><span class="s"></span></div>';
+    el.querySelector(".lg-kind i").style.background = KIND_DOT[clip.kind] || "#387A6F";
+    el.querySelector(".lg-kind span").textContent = clip.kind;
+    el.querySelector(".lg-cbody").innerHTML = bodyHTML(clip.body);
+    el.querySelector(".w").textContent = when;
+    el.querySelector(".s").textContent = clip.src;
+    return el;
+  }
+  if(strip){
+    SEED.forEach(function(clip){ strip.appendChild(clipEl(clip, clip.when)); });
+  }
+  function addClip(){
+    if(!strip || !lightActive()) return;
+    var clip = POOL[poolIdx % POOL.length]; poolIdx++;
+    var el = clipEl(clip, "just now");
+    el.classList.add("fresh");
+    strip.insertBefore(el, strip.firstChild);
+    while(strip.children.length > 5){
+      var last = strip.lastElementChild;
+      if(last === el) break;
+      if(last.classList.contains("leaving")){ strip.removeChild(last); continue; }
+      last.classList.add("leaving");
+      (function(node){ setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, 380); })(last);
+      break;
+    }
+  }
+  var copyBtn = document.getElementById("lgCopyBtn");
+  if(copyBtn) copyBtn.addEventListener("click", addClip);
+
+  /* auto-play while the panel is on screen */
+  var autoTimer = null;
+  var desktop = document.getElementById("lgDesktop");
+  if(desktop && "IntersectionObserver" in window && !reduced){
+    var panelIO = new IntersectionObserver(function(entries){
+      var vis = entries[0].isIntersecting;
+      if(vis && !autoTimer){
+        autoTimer = setInterval(addClip, 3400);
+      } else if(!vis && autoTimer){
+        clearInterval(autoTimer); autoTimer = null;
+      }
+    }, {threshold: .25});
+    panelIO.observe(desktop);
+  }
+
+  /* ---------- search typing loop ---------- */
+  var queryEl = document.getElementById("lgQuery");
+  if(queryEl && !reduced){
+    var WORDS = ["invoice", "lagoon", "release", "thanks", ""];
+    var wi = 0;
+    function typeWord(){
+      if(!lightActive()){ setTimeout(typeWord, 1200); return; }
+      var word = WORDS[wi], pos = 0;
+      (function typeChar(){
+        if(pos <= word.length){
+          queryEl.textContent = word.slice(0, pos); pos++;
+          setTimeout(typeChar, 95);
+        } else {
+          setTimeout(erase, word === "" ? 500 : 1500);
+        }
+      })();
+      function erase(){
+        if(queryEl.textContent.length > 0){
+          queryEl.textContent = queryEl.textContent.slice(0, -1);
+          setTimeout(erase, 42);
+        } else {
+          wi = (wi + 1) % WORDS.length;
+          setTimeout(typeWord, 420);
+        }
+      }
+    }
+    typeWord();
+  }
+
+  /* ---------- theme previewer ---------- */
+  var LG_THEMES = {
+    warm:    {"--tp-bg":"#F7EDE0","--tp-card":"#FFF9F1","--tp-ink":"#33241A","--tp-dim":"#96755C","--tp-line":"#EBD9C4"},
+    midnight:{"--tp-bg":"#14181D","--tp-card":"#1E242C","--tp-ink":"#EDF2F0","--tp-dim":"#8B98A3","--tp-line":"#2C343E"},
+    ember:   {"--tp-bg":"#241612","--tp-card":"#33201A","--tp-ink":"#F7E9DF","--tp-dim":"#B08A74","--tp-line":"#4A2E22"},
+    lagoon:  {"--tp-bg":"#EFF5F1","--tp-card":"#FFFFFF","--tp-ink":"#17201D","--tp-dim":"#75857E","--tp-line":"#DCE6E0"}
+  };
+  var preview = document.getElementById("lgPreview");
+  var tbtns = lightTree.querySelectorAll("[data-lg-theme]");
+  tbtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var map = LG_THEMES[btn.getAttribute("data-lg-theme")];
+      if(!map || !preview) return;
+      Object.keys(map).forEach(function(k){ preview.style.setProperty(k, map[k]); });
+      tbtns.forEach(function(b){ b.classList.toggle("on", b === btn); });
+    });
+  });
+
+  /* ---------- nav anchors: resolve inside the visible layout ---------- */
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var hash = a.getAttribute("href");
+      var scope = lightActive() ? lightTree : document.querySelector(".layout-dark");
+      if(!scope) return;
+      var target = scope.querySelector(hash);
+      if(!target && lightActive() && hash === "#demo") target = document.getElementById("lgDesktop");
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+      }
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
