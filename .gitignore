@@ -1,0 +1,12 @@
+# Packages / dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.next/
+
+# Local / deploy
+.env*.local
+.vercel
+.DS_Store
